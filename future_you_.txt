@@ -1,0 +1,226 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(FutureYouApp());
+}
+
+class FutureYouApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Future_You',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  final List<String> careers = [
+    "Engineering",
+    "Medicine",
+    "Business",
+    "Arts",
+    "Technology",
+    "Education"
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Future_You - Grade 9")),
+      body: ListView.builder(
+        itemCount: careers.length,
+        itemBuilder: (context, index) {
+          return Card(
+            child: ListTile(
+              title: Text(careers[index]),
+              subtitle: Text("Explore pathways, sample papers, peer teaching & quizzes"),
+              trailing: Icon(Icons.arrow_forward),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        CareerDetailPage(career: careers[index]),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class CareerDetailPage extends StatelessWidget {
+  final String career;
+
+  CareerDetailPage({required this.career});
+
+  final Map<String, List<String>> samplePapers = {
+    "Engineering": ["Grade 9 Math Paper", "Grade 9 Physics Paper"],
+    "Medicine": ["Grade 9 Biology Paper", "Grade 9 Chemistry Paper"],
+    "Business": ["Grade 9 Economics Paper", "Grade 9 Accounting Paper"],
+    "Arts": ["Grade 9 History Paper", "Grade 9 Literature Paper"],
+    "Technology": ["Grade 9 Computer Science Paper", "Grade 9 ICT Paper"],
+    "Education": ["Grade 9 Pedagogy Basics", "Grade 9 Psychology Paper"],
+  };
+
+  final Map<String, List<String>> peerTeaching = {
+    "Engineering": ["Alice teaching Algebra", "Bob teaching Mechanics"],
+    "Medicine": ["Clara teaching Anatomy", "David teaching Chemistry Basics"],
+    "Business": ["Eve teaching Business Studies", "Frank teaching Finance"],
+    "Arts": ["Grace teaching World History", "Henry teaching Poetry"],
+    "Technology": ["Ivy teaching Coding Basics", "Jack teaching Robotics"],
+    "Education": ["Karen teaching Study Skills", "Leo teaching Psychology"],
+  };
+
+  final Map<String, List<Map<String, Object>>> quizzes = {
+    "Engineering": [
+      {
+        'question': 'What is the SI unit of force?',
+        'options': ['Newton', 'Joule', 'Watt', 'Pascal'],
+        'answer': 'Newton'
+      },
+      {
+        'question': 'Which branch of engineering designs machines?',
+        'options': ['Civil', 'Mechanical', 'Electrical', 'Chemical'],
+        'answer': 'Mechanical'
+      },
+    ],
+    "Medicine": [
+      {
+        'question': 'Which organ pumps blood?',
+        'options': ['Brain', 'Heart', 'Lungs', 'Kidney'],
+        'answer': 'Heart'
+      },
+      {
+        'question': 'The study of cells is called?',
+        'options': ['Anatomy', 'Cytology', 'Physiology', 'Pathology'],
+        'answer': 'Cytology'
+      },
+    ],
+    // Add more quizzes for other careers...
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("$career Pathway")),
+      body: ListView(
+        padding: const EdgeInsets.all(16.0),
+        children: [
+          Text("Sample Papers:", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ...samplePapers[career]!.map((paper) => ListTile(title: Text(paper))),
+          SizedBox(height: 20),
+          Text("Peer Teaching Sessions:", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ...peerTeaching[career]!.map((session) => ListTile(title: Text(session))),
+          SizedBox(height: 20),
+          ElevatedButton(
+            child: Text("Take Quiz"),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => QuizPage(questions: quizzes[career] ?? []),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class QuizPage extends StatelessWidget {
+  final List<Map<String, Object>> questions;
+
+  QuizPage({required this.questions});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Future_You Quiz")),
+      body: ListView.builder(
+        itemCount: questions.length,
+        itemBuilder: (context, index) {
+          final q = questions[index];
+          return Card(
+            child: ListTile(
+              title: Text(q['question'] as String),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: (q['options'] as List<String>).map((option) {
+                  return Text("• $option");
+                }).toList(),
+              ),
+              trailing: Text("Answer: ${q['answer']}"),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+class HomePage extends StatelessWidget {
+  final List<String> careers = [
+    "Engineering",
+    "Medicine",
+    "Business",
+    "Arts",
+    "Technology",
+    "Education",
+    "Sports",
+    "Sciences"
+  ];
+  ...
+}
+
+class CareerDetailPage extends StatelessWidget {
+  final String career;
+
+  CareerDetailPage({required this.career});
+
+  final Map<String, List<String>> samplePapers = {
+    "Sports": ["Grade 9 Physical Education Paper", "Grade 9 Sports Science Paper"],
+    "Sciences": ["Grade 9 Physics Paper", "Grade 9 Chemistry Paper", "Grade 9 Biology Paper"],
+    // keep existing ones..
+  };
+
+  final Map<String, List<String>> peerTeaching = {
+    "Sports": ["Sam teaching Football Basics", "Nina teaching Track & Field"],
+    "Sciences": ["Omar teaching Physics Experiments", "Lila teaching Chemistry Lab Safety"],
+    // keep existing ones...
+  };
+
+  final Map<String, List<Map<String, Object>>> quizzes = {
+    "Sports": [
+      {
+        'question': 'Which sport uses the term "home run"?',
+        'options': ['Basketball', 'Baseball', 'Soccer', 'Tennis'],
+        'answer': 'Baseball'
+      },
+      {
+        'question': 'How many players are on a standard soccer team on the field?',
+        'options': ['9', '10', '11', '12'],
+        'answer': '11'
+      },
+    ],
+    "Sciences": [
+      {
+        'question': 'What is the chemical symbol for water?',
+        'options': ['O2', 'H2O', 'CO2', 'HO'],
+        'answer': 'H2O'
+      },
+      {
+        'question': 'Which planet is known as the Red Planet?',
+        'options': ['Earth', 'Mars', 'Jupiter', 'Venus'],
+        'answer': 'Mars'
+      },
+    ],
+    // keep existing ones...
+  };
+}
